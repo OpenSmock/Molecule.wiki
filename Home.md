@@ -20,3 +20,7 @@ Deprecated version of Molecule (1.1.x) for Pharo 6 and 7 is also available [here
 # Tutorials section
 
 Coming soon...
+
+# External links
+
+[Learn more about CCM specifications.](https://www.omg.org/spec/CCM/About-CCM/)
