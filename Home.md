@@ -21,7 +21,7 @@ Deprecated version of Molecule (1.1.x) for Pharo 6 and 7 is also available [here
 
 Notes : This section is currently work in progress.
 
-[Create new Molecule Component](https://github.com/OpenSmock/Molecule/wiki/Tutorial-:-Create-a-new-Molecule-Component)
+[Create a new Molecule Component](https://github.com/OpenSmock/Molecule/wiki/Tutorial-:-Create-a-new-Molecule-Component)
 
 # External links
 
