@@ -1,9 +1,15 @@
 Welcome to the Molecule wiki!
 
 # Introduction
+
 Molecule is a component oriented framework for Pharo. His Component architecture approach provide an adapted structuration to graphic user interface (GUI) or another software application wich need Component features.
 
-Molecule provide a way to describe a software application as a components group. Components communicate by use of services, parameters and events propagation. It is a Pharo implementation of the Lightweight Corba Component Model (Lightweight CCM). Molecule support completely transparent class augmentation into component (not necessary to add code manually), based on Traits.
+Molecule provide a way to describe a software application as a components group.
+
+Molecule is a Light-weight implementation of the Corba Component Model (LCCM). It allows for the specification of components as in the Corba standard: provided and used services, produced and consumed events. However, Molecule components are only specified and instantiated locally. They
+are not exchanged nor shared through a standard object bus.
+
+Molecule support completely transparent class augmentation into component (not necessary to add code manually), based on Traits.
 
 # Installation
 
@@ -19,9 +25,37 @@ Deprecated version of Molecule (1.1.x) for Pharo 6 and 7 is also available [here
 
 # Principles
 
-This section describes Molecule principles.
+This section briefly presents what is a Molecule component and how it is dynamically managed.
 
-## Run-time management of components
+## A Component and his Contract
+
+<img src="https://user-images.githubusercontent.com/49183340/162572734-774a7065-9772-433e-8f0a-9dc538978c92.png" width="500">
+
+Similarly to the LCCM, a component’s business contract is exposed through its component Type. The Type specifies what a component has to offer to others components (namely, provided services and produced events) and what that component requires from others components (namely, used services and consumed events).
+
+<img src="https://user-images.githubusercontent.com/49183340/162572946-8cd11257-65bb-4ed3-a13a-0fe6dd6f83d1.png" width="500">
+
+Thus, the main role of the **Type** is to implement the services that the component provides (**Provided Services**) and that are callable
+by other components. Other components use this interface
+through their **Used Services** interface. **Produced Events** represent
+the receivable events interface of the component. Other
+components listen to this interface through their **Consumed**
+**Events** interface. They **subscribe** and **unsubscribe** to their
+event interface to start and stop receiving notifications. Parameters
+are used to control the component’s state. Parameters
+can only be used once at the component’s initialization.
+The light-weight CCM model does not define Parameters,
+but instead it allows direct access to public attributes. We introduced
+the **Provided Parameters** as an interface to explicitly
+define how the state of a component can be initialized. Other
+components use this interface through their **Used Parameters**
+interface.
+
+A Molecule component definition is based on Traits. 
+The Type, as well as the services, the events and the parameters parts are all defined as Traits.
+A Molecule component is an instance of a standard class which uses Molecule traits.
+
+## Run-time management of Components
 
 <img src="https://user-images.githubusercontent.com/49183340/162572598-0219f49d-8975-4dbb-8764-e3f379c58d69.png" height="250">
 
