@@ -29,11 +29,11 @@ This section briefly presents what is a Molecule component and how it is dynamic
 
 ## A Component and his Contract
 
-<img src="https://user-images.githubusercontent.com/49183340/162572734-774a7065-9772-433e-8f0a-9dc538978c92.png" width="500">
+<img src="https://user-images.githubusercontent.com/49183340/162572734-774a7065-9772-433e-8f0a-9dc538978c92.png" height="400">
 
 Similarly to the LCCM, a component’s business contract is exposed through its component Type. The Type specifies what a component has to offer to others components (namely, provided services and produced events) and what that component requires from others components (namely, used services and consumed events).
 
-<img src="https://user-images.githubusercontent.com/49183340/162572946-8cd11257-65bb-4ed3-a13a-0fe6dd6f83d1.png" width="500">
+<img src="https://user-images.githubusercontent.com/49183340/162572946-8cd11257-65bb-4ed3-a13a-0fe6dd6f83d1.png" height="400">
 
 Thus, the main role of the **Type** is to implement the services that the component provides (**Provided Services**) and that are callable
 by other components. Other components use this interface
@@ -51,9 +51,31 @@ define how the state of a component can be initialized. Other
 components use this interface through their **Used Parameters**
 interface.
 
+<img src="https://user-images.githubusercontent.com/49183340/162573113-d347a649-b84e-4b0f-bb75-f3f1380b43f2.png" width="750">
+
 A Molecule component definition is based on Traits. 
 The Type, as well as the services, the events and the parameters parts are all defined as Traits.
 A Molecule component is an instance of a standard class which uses Molecule traits.
+
+## Two ways to implement a Component
+
+<img src="https://user-images.githubusercontent.com/49183340/162573288-4d7fc513-5d98-420e-a309-e98f1e42fc6d.png" width="750">
+
+In Molecule, we define the elements of a component's contract (services, events, parameters) as a set of
+Traits. A component Type aggregates theses
+traits, and is itself defined as a Trait.
+Molecule provides a dedicated Trait MolComponentImpl, which implements cross-cutting behavior
+shared by all components (e.g., components' life-cycle
+management). Implementing a component consists in
+defining a class that uses the MolComponentImpl
+Trait to obtain component shared behavior and uses
+a Type Trait (MolComponentType) implementing the
+component's business behavior.
+
+<img src="https://user-images.githubusercontent.com/49183340/162573410-9543b74f-af2f-4ad9-a156-aa4759916773.png" width="750">
+
+The direct benefit of this approach is that it is possible for any existing class to become a component. This
+existing class is then turned as (or augmented as) a component, and becomes usable in a Molecule component application while remaining fully compatible with non-component applications.
 
 ## Run-time management of Components
 
@@ -75,7 +97,7 @@ state of hardware elements, etc. To manage consumed resources
 accordingly, the life-cycle of a component has four
 possible states: Initialized, Activated, Passivated and Removed.
 
-<img src="https://user-images.githubusercontent.com/49183340/162570154-b39fc041-03f3-40d2-ad3f-30aac027a4b0.png" width="250">
+<img src="https://user-images.githubusercontent.com/49183340/162570154-b39fc041-03f3-40d2-ad3f-30aac027a4b0.png" width="400">
 
 After its initialization, a component can switch
 from an Activated state to a Passivated state and conversely.
