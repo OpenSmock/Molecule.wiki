@@ -21,7 +21,19 @@ Deprecated version of Molecule (1.1.x) for Pharo 6 and 7 is also available [here
 
 This section describes Molecule principles.
 
-## Components lifecycle and Components states
+## Run-time management of components
+
+<img src="https://user-images.githubusercontent.com/49183340/162572598-0219f49d-8975-4dbb-8764-e3f379c58d69.png" height="250">
+
+All components are managed by the ComponentManager
+object. It maintains the list of component instances currently
+alive in the system. It is currently handled as a singleton. The
+ComponentManager class implements an API to instantiate
+and to remove each component, to associate them, to connect
+events, etc. This API is used to manage each component life
+cycle programmatically.
+
+## Components lifecycle and states
 
 The activity of a component depends on contextual constraints
 such as the availability of a resource, the physical
